@@ -23,8 +23,8 @@ A **Python + SQL** deal tracker that ingests live PC game discounts from the **k
 ### 1. Clone the repository & set up a virtual environment
 
 ```bash
-git clone https://github.com/PrinceCattolico/pc-game-deal-scout.git
-cd pc-game-deal-scout
+git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git
+cd Game-Deal-Scout
 
 python -m venv .venv
 # Windows (PowerShell):
