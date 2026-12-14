@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>PC Game Deal &amp; Price-History Scout</h1>
+    <p class="subtitle">Track PC store discounts over time and verify true all-time lows with SQL window functions.</p>
+  </div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('sync_route') }}">
+      <button type="submit" class="btn btn-primary">Sync Live Deals (Keyless)</button>
+    </form>
+    {% if stats.total_snapshots == 0 %}
+    <form method="post" action="{{ url_for('seed_route') }}">
+      <button type="submit" class="btn btn-secondary">Load Demo History</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+
+{% if notice %}
+<div class="notice">{{ notice }}</div>
+{% endif %}
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <span class="kpi-label">Tracked Games</span>
+    <strong class="kpi-value">{{ stats.tracked_games }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Price Snapshots</span>
+    <strong class="kpi-value">{{ stats.total_snapshots }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Active All-Time Lows</span>
+    <strong class="kpi-value">{{ stats.atl_count }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Watchlist Alerts Hit</span>
+    <strong class="kpi-value">{{ stats.watchlist_hits }} / {{ stats.watchlist_count }}</strong>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Filter Deals</h2>
+  <form method="get" action="{{ url_for('index') }}" class="filter-bar">
+    <input type="text" name="search" value="{{ filters.search }}" placeholder="Search game title..." />
+    <select name="store">
+      <option value="">All Stores</option>
+      {% for st in stores %}
+      <option value="{{ st.store_name }}" {% if filters.store == st.store_name %}selected{% endif %}>{{ st.store_name }}</option>
+      {% endfor %}
+    </select>
+    <input type="number" step="0.5" min="0" name="max_price" value="{{ filters.max_price }}" placeholder="Max $ (e.g. 15)" />
+    <input type="number" step="5" min="0" max="100" name="min_savings" value="{{ filters.min_savings }}" placeholder="Min % off" />
+    <label class="check-label">
+      <input type="checkbox" name="atl_only" value="1" {% if filters.atl_only %}checked{% endif %} />
+      All-Time Lows Only
+    </label>
+    <button type="submit" class="btn btn-primary">Apply</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Reset</a>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Latest Deals ({{ deals|length }})</h2>
+  {% if deals %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Game</th>
+          <th>Store</th>
+          <th>Sale</th>
+          <th>Normal</th>
+          <th>Save</th>
+          <th>Tracked Low</th>
+          <th>Delta</th>
+          <th>Rating</th>
+          <th>History</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in deals %}
+        <tr>
+          <td>
+            <strong>{{ d.title }}</strong>
+            {% if d.is_all_time_low %}
+            <span class="badge badge-atl">ALL-TIME LOW</span>
+            {% endif %}
+          </td>
+          <td>{{ d.store_name }}</td>
+          <td><strong>${{ "%.2f"|format(d.sale_price) }}</strong></td>
+          <td class="muted">${{ "%.2f"|format(d.normal_price) }}</td>
+          <td><span class="badge badge-save">-{{ "%.0f"|format(d.savings_pct) }}%</span></td>
+          <td>${{ "%.2f"|format(d.historical_low) }}</td>
+          <td>
+            {% if d.price_delta < 0 %}
+            <span class="delta-down">{{ "%+.2f"|format(d.price_delta) }}</span>
+            {% elif d.price_delta > 0 %}
+            <span class="delta-up">{{ "%+.2f"|format(d.price_delta) }}</span>
+            {% else %}
+            <span class="muted">0.00</span>
+            {% endif %}
+          </td>
+          <td>{% if d.steam_rating_pct %}{{ d.steam_rating_pct }}%{% else %}-{% endif %}</td>
+          <td><a href="{{ url_for('game_history', game_id=d.game_id) }}">Chart</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No deals match your filters yet. Click "Load Demo History" or "Sync Live Deals".</p>
+  {% endif %}
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Watchlist &amp; Target Alerts</h2>
+    <form method="post" action="{{ url_for('watch_route') }}" class="inline-form">
+      <input type="text" name="game_title_query" required placeholder="Game title (e.g. Hades)" />
+      <input type="number" step="0.01" min="0" name="target_price" required placeholder="Target $" />
+      <input type="text" name="notes" placeholder="Optional note" />
+      <button type="submit" class="btn btn-primary">+ Watch</button>
+    </form>
+    {% if watchlist %}
+    <table>
+      <thead>
+        <tr><th>Game</th><th>Target</th><th>Live</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for w in watchlist %}
+        <tr>
+          <td><strong>{{ w.game_title_query }}</strong>{% if w.notes %}<br /><small class="muted">{{ w.notes }}</small>{% endif %}</td>
+          <td>${{ "%.2f"|format(w.target_price) }}</td>
+          <td>{% if w.current_price is not none %}${{ "%.2f"|format(w.current_price) }} <small class="muted">({{ w.store_name }})</small>{% else %}-{% endif %}</td>
+          <td>
+            {% if w.target_hit %}
+            <span class="badge badge-atl">HIT!</span>
+            {% else %}
+            <span class="muted">Watching</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('delete_watch', watchlist_id=w.watchlist_id) }}">
+              <button type="submit" class="btn-link">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No watchlist targets yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Store Deal Leaderboard (SQL)</h2>
+    {% if stores %}
+    <table>
+      <thead>
+        <tr><th>Store</th><th>Deals</th><th>Avg Off</th><th>Avg Price</th><th>ATLs</th></tr>
+      </thead>
+      <tbody>
+        {% for s in stores %}
+        <tr>
+          <td><strong>{{ s.store_name }}</strong></td>
+          <td>{{ s.active_deals }}</td>
+          <td>{{ s.avg_savings_pct }}%</td>
+          <td>${{ "%.2f"|format(s.avg_sale_price) }}</td>
+          <td>{{ s.all_time_low_deals }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No store stats yet.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card">
+  <h2>SQL Window-Function Queries (<code>sql/analytics.sql</code>)</h2>
+  {% for name, sql in sql_queries.items() %}
+  <details class="sql-box">
+    <summary>{{ name }}</summary>
+    <pre><code>{{ sql }}</code></pre>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

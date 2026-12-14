@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}PC Game Deal &amp; Price-History Scout{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}">PC Game Deal Scout</a>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Deals Radar</a>
+        <a href="{{ url_for('export_csv') }}">Export CSV</a>
+        <a href="{{ url_for('api_deals') }}" target="_blank" rel="noopener">JSON API</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer container">
+    <p>Python + SQLite Price-History Warehouse &bull; Keyless CheapShark Public API</p>
+  </footer>
+</body>
+</html>

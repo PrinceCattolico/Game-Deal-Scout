@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }} - Price History{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">&larr; Back to Deals Radar</a></p>
+
+<section class="card">
+  <h1>{{ game.title }}</h1>
+  <p class="muted">
+    Game ID: {{ game.game_id }}
+    {% if game.metacritic_score %} &bull; Metacritic: {{ game.metacritic_score }}{% endif %}
+    {% if game.steam_rating_pct %} &bull; Steam Rating: {{ game.steam_rating_pct }}%{% endif %}
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Tracked All-Time Low</span>
+      <strong class="kpi-value">${{ "%.2f"|format(min_price) }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Highest Tracked Sale</span>
+      <strong class="kpi-value">${{ "%.2f"|format(max_price) }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Total Snapshots</span>
+      <strong class="kpi-value">{{ snapshots|length }}</strong>
+    </div>
+  </div>
+
+  {% if sparkline_points %}
+  <h3>Tracked Price Trend</h3>
+  <div class="chart-box">
+    <svg viewBox="0 0 520 140" class="sparkline" role="img" aria-label="Price history trend">
+      <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="{{ sparkline_points }}" />
+    </svg>
+  </div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Snapshot Log</h2>
+  <table>
+    <thead>
+      <tr><th>Captured At</th><th>Store</th><th>Sale Price</th><th>Normal Price</th><th>Savings</th></tr>
+    </thead>
+    <tbody>
+      {% for s in snapshots %}
+      <tr>
+        <td>{{ s.captured_at }}</td>
+        <td>{{ s.store_name }}</td>
+        <td><strong>${{ "%.2f"|format(s.sale_price) }}</strong></td>
+        <td class="muted">${{ "%.2f"|format(s.normal_price) }}</td>
+        <td>-{{ "%.0f"|format(s.savings_pct) }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
