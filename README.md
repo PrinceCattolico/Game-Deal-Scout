@@ -1,32 +1,23 @@
-# PC Game Deal & Price-History Scout
+# Game-Deal-Scout
 
 [![Tests](https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)
+![License: MIT](https://img.shields.io/badge/License-MIT-111111)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/Game-Deal-Scout)
 
-A **Python + SQL** deal tracker that ingests live PC game discounts from the **keyless CheapShark Public API** into a local SQLite price-history warehouse, using SQL window functions (`MIN() OVER`, `LAG()`, `ROW_NUMBER()`) to distinguish **true all-time lows** from recycled discounts.
+A Python and SQLite PC game deal tracker that ingests CheapShark listings as immutable price snapshots and uses SQL window functions (`MIN() OVER`, `LAG()`, `ROW_NUMBER()`) to flag real all-time lows.
 
-> **100% Keyless & Public-Safe:** No API keys are required to sync live deals. Optional webhook settings belong only in your gitignored `.env`.
+![Game-Deal-Scout Dashboard](docs/dashboard.png)
 
----
+## What It Does
 
-## Features
-
-- **Keyless Live Sync (`deal_scout/fetcher.py`):** Pulls live store catalogs and discounted PC games from Steam, GOG, Humble Store, GreenManGaming, Fanatical, and more using Python's built-in HTTP client.
-- **Time-Series SQL Warehouse (`sql/schema.sql`):** Stores every fetch as an immutable price snapshot so you build your own historical price tracker over time.
-- **SQL Window-Function Analytics (`sql/analytics.sql`):**
-  - `v_latest_deals` view computes tracked `historical_low`, `is_all_time_low`, and `price_delta` (`LAG()`)
-  - Watchlist target matching with automatic alert logging (`watchlist_matches`)
-  - Store-by-store discount & all-time-low leaderboard (`store_leaderboard`)
-- **CLI + Flask Web Dashboard:** Filter deals by store/price/savings, toggle "All-Time Lows Only", manage watchlist targets, view inline SVG price history charts, and export CSV/JSON.
-
----
+- **CheapShark ingestion (`deal_scout/fetcher.py`):** Pulls store catalogs and current sales across Steam, GOG, Humble Store, GreenManGaming, Fanatical, and more using Python's standard library HTTP client.
+- **Time-series price log (`sql/schema.sql`):** Appends every sync to `price_snapshots` so you accumulate historical pricing over time.
+- **Window-function analytics (`sql/analytics.sql`):** Computes `historical_low`, `is_all_time_low`, and `price_delta` in `v_latest_deals`, checks watchlist price targets, and builds a store discount leaderboard.
+- **CLI, Flask UI & daily alerts:** Filter deals, inspect inline SVG price-history charts, export CSV/JSON, or run scheduled daily digests via GitHub Actions.
 
 ## Quick Start
-
-### 1. Clone the repository & set up a virtual environment
 
 ```bash
 git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git
@@ -41,53 +32,52 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Initialize & seed demo price history (or sync live immediately)
+Initialize and load sample multi-date history (or sync live immediately):
 
 ```bash
 python -m deal_scout init
 python -m deal_scout seed
 
-# Or pull fresh live deals from CheapShark (no API key needed!):
+# Pull live deals from CheapShark
 python -m deal_scout sync --limit 40 --max-price 30
 ```
 
-### 3. Explore via CLI
+### CLI Usage
 
 ```bash
-# Show current deals under $15 at all-time lows
+# Deals under $15 at tracked all-time lows
 python -m deal_scout deals --max-price 15 --atl
 
-# Add a game to your watchlist and check target alerts
-python -m deal_scout watch "Hollow Knight" --target-price 8.00 --notes "Must-play"
+# Add a watchlist target and check hits
+python -m deal_scout watch "Hollow Knight" --target-price 8.00
 python -m deal_scout alerts
 
-# View store comparison leaderboard
+# Store comparison leaderboard
 python -m deal_scout stores
 
-# Inspect price history snapshots for a game_id
+# Snapshot history for a specific game_id
 python -m deal_scout history 218889
 
 # Export latest deals to CSV
 python -m deal_scout export --out exports/game_deals.csv
 ```
 
-### 4. Launch the Flask Web Dashboard
+### Web Dashboard
 
 ```bash
 python -m deal_scout web
-# Open http://127.0.0.1:5002 in your browser
+# http://127.0.0.1:5002
 ```
 
----
+### Daily Discord Alerts (GitHub Actions)
 
-## Configuration & Secret Safety
+`.github/workflows/daily-alerts.yml` runs `python -m deal_scout.notify` daily at `14:00 UTC` (and supports manual triggers in the **Actions** tab). To receive Discord notifications, add `DISCORD_WEBHOOK_URL` under **Settings → Secrets and variables → Actions**.
 
-- Copy `.env.example` to `.env` only if you want to customize database paths or add an optional private webhook URL.
-- `.env` and `data/*.db` are ignored in `.gitignore` so personal watchlists and private webhooks are never committed.
+## Configuration
 
----
+Copy `.env.example` to `.env` to override `DEAL_SCOUT_DB_PATH`, `FLASK_PORT`, or `DISCORD_WEBHOOK_URL`.
 
-## Running Tests
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v

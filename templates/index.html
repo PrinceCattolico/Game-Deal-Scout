@@ -7,7 +7,7 @@
   </div>
   <div class="actions">
     <form method="post" action="{{ url_for('sync_route') }}">
-      <button type="submit" class="btn btn-primary">Sync Live Deals (Keyless)</button>
+      <button type="submit" class="btn btn-primary">Sync Live Deals</button>
     </form>
     {% if stats.total_snapshots == 0 %}
     <form method="post" action="{{ url_for('seed_route') }}">

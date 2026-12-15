@@ -197,7 +197,7 @@ def cmd_web(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="deal_scout",
-        description="PC Game Deal & Price-History Scout (Python + SQL, Keyless CheapShark API)",
+        description="PC Game Deal & Price-History Scout (Python + SQL)",
     )
     parser.add_argument("--db", default=None, help="Optional path to SQLite database.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -205,7 +205,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("init", help="Initialize SQLite schema and views.").set_defaults(func=cmd_init)
     sub.add_parser("seed", help="Load sample multi-snapshot price history for offline demo.").set_defaults(func=cmd_seed)
 
-    p_sync = sub.add_parser("sync", help="Fetch live deals from the keyless CheapShark API.")
+    p_sync = sub.add_parser("sync", help="Fetch live deals from the CheapShark API.")
     p_sync.add_argument("--limit", type=int, default=40, help="Number of deals to fetch (1-60).")
     p_sync.add_argument("--max-price", type=float, default=30.0, help="Upper price cap in USD.")
     p_sync.add_argument("--min-rating", type=int, default=70, help="Minimum Steam rating percentage.")
