@@ -1,5 +1,11 @@
 # PC Game Deal & Price-History Scout
 
+[![Tests](https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-22c55e)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/Game-Deal-Scout)
+
 A **Python + SQL** deal tracker that ingests live PC game discounts from the **keyless CheapShark Public API** into a local SQLite price-history warehouse, using SQL window functions (`MIN() OVER`, `LAG()`, `ROW_NUMBER()`) to distinguish **true all-time lows** from recycled discounts.
 
 > **100% Keyless & Public-Safe:** No API keys are required to sync live deals. Optional webhook settings belong only in your gitignored `.env`.
