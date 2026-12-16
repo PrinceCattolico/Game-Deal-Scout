@@ -1,16 +1,18 @@
-"""Daily deal digest formatter and optional Discord webhook notifier."""
+"""Daily deal snapshot exporter, digest formatter, and optional Discord notifier."""
 
 from __future__ import annotations
 
+import csv
 import json
 import os
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
-from .config import load_env_file
-from .db import ingest_deals, ingest_stores, run_named_query, seed_demo_data
+from .config import PROJECT_ROOT, load_env_file
+from .db import ingest_deals, ingest_stores, query_deals, run_named_query, seed_demo_data
 from .fetcher import fetch_deals, fetch_stores
 
 
@@ -26,6 +28,42 @@ def format_digest(deals: list[dict], limit: int = 8) -> str:
     return "\n".join(lines)
 
 
+def write_daily_snapshots(deals: list[dict], out_dir: Path | None = None) -> tuple[Path, Path]:
+    """Write live CSV and Markdown snapshots for repository tracking."""
+    target_dir = out_dir or (PROJECT_ROOT / "data")
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = target_dir / "latest_deals.csv"
+    fields = [
+        "game_id", "title", "store_name", "sale_price", "normal_price",
+        "savings_pct", "historical_low", "is_all_time_low", "steam_rating_pct",
+    ]
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        for d in deals[:40]:
+            writer.writerow({k: d.get(k, "") for k in fields})
+
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    md_path = target_dir / "DAILY_DEALS.md"
+    md_lines = [
+        f"# Daily PC Game Deals Snapshot ({today})",
+        "",
+        "| Game | Store | Sale | Normal | Save | Tracked Low | Steam Rating |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for d in deals[:25]:
+        rating = f"{d['steam_rating_pct']}%" if d.get("steam_rating_pct") else "-"
+        md_lines.append(
+            f"| {d['title']} | {d['store_name']} | ${d['sale_price']:.2f} | "
+            f"${d['normal_price']:.2f} | -{d['savings_pct']:.0f}% | "
+            f"${d['historical_low']:.2f} | {rating} |"
+        )
+    md_lines.append("")
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+    return csv_path, md_path
+
+
 def send_discord_webhook(webhook_url: str, message: str) -> None:
     payload = json.dumps({"content": message[:1950]}).encode("utf-8")
     req = urllib.request.Request(
@@ -38,7 +76,11 @@ def send_discord_webhook(webhook_url: str, message: str) -> None:
         resp.read()
 
 
-def run_daily_digest(db_path: str | Path | None = None, max_price: float = 20.0) -> int:
+def run_daily_digest(
+    db_path: str | Path | None = None,
+    max_price: float = 20.0,
+    write_snapshot: bool = True,
+) -> int:
     load_env_file()
     try:
         ingest_stores(fetch_stores(), db_path)
@@ -48,6 +90,11 @@ def run_daily_digest(db_path: str | Path | None = None, max_price: float = 20.0)
         seed_demo_data(db_path)
 
     deals = run_named_query("all_time_lows", db_path)
+    all_latest = query_deals(limit=40, db_path=db_path)
+    if write_snapshot:
+        csv_path, md_path = write_daily_snapshots(all_latest)
+        print(f"Updated snapshots: {csv_path.name}, {md_path.name}")
+
     digest = format_digest(deals)
     print(digest)
 

@@ -1,9 +1,12 @@
-name: Daily Deal Alerts
+name: Daily Deal Alerts & Snapshot
 
 on:
   schedule:
     - cron: "0 14 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   digest:
@@ -17,7 +20,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run daily PC game deal digest
+      - name: Sync deals, export snapshot, and send digest
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python -m deal_scout.notify
+
+      - name: Commit updated daily deal snapshot
+        run: |
+          git config user.name "Prince Cattolico"
+          git config user.email "devoxwork@gmail.com"
+          git add data/latest_deals.csv data/DAILY_DEALS.md
+          if ! git diff --staged --quiet; then
+            git commit -m "Update daily PC game deals snapshot ($(date -u +%Y-%m-%d)) [skip ci]"
+            git push
+          fi
