@@ -1,29 +1,29 @@
-# Daily PC Game Deals Snapshot (2026-12-16)
+# Daily PC Game Deals Snapshot (2026-12-17)
 
 | Game | Store | Sale | Normal | Save | Tracked Low | Steam Rating |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| The Next Penelope | GreenManGaming | $1.07 | $12.99 | -92% | $1.07 | 75% |
+| Joe Danger 2: The Movie | GameBillet | $1.13 | $14.99 | -92% | $1.13 | 81% |
+| When Ski Lifts Go Wrong | GameBillet | $1.15 | $14.99 | -92% | $1.15 | 87% |
+| The Last Campfire | GameBillet | $1.16 | $14.99 | -92% | $1.16 | 97% |
+| The Incredible Adventures of Van Helsing Anthology | GameBillet | $5.95 | $74.99 | -92% | $5.95 | 79% |
+| BioShock 2 | GameBillet | $1.65 | $19.99 | -92% | $1.65 | 86% |
 | Dont Stop, Girlypop! | GameBillet | $1.65 | $19.99 | -92% | $1.65 | 83% |
 | LEGO Star Wars: The Skywalker Saga Galactic Edition | GreenManGaming | $5.81 | $69.99 | -92% | $5.81 | 90% |
-| Dying Light 2: Stay Human Digital Extras Edition | GreenManGaming | $6.09 | $69.99 | -91% | $6.09 | 79% |
-| Middle-earth: The Shadow Bundle | GOG | $7.49 | $79.98 | -91% | $7.49 | 90% |
-| 2064: Read Only Memories | IndieGala | $0.99 | $9.99 | -90% | $0.99 | 83% |
-| Fly'N | IndieGala | $0.99 | $9.99 | -90% | $0.99 | 92% |
-| Impulsion | DreamGame | $1.30 | $12.99 | -90% | $1.30 | 86% |
-| Splasher | DreamGame | $1.50 | $14.99 | -90% | $1.50 | 93% |
-| Anarcute | DreamGame | $1.50 | $14.99 | -90% | $1.50 | 92% |
-| The Textorcist: The Story of Ray Bibbia | DreamGame | $1.50 | $14.99 | -90% | $1.50 | 85% |
-| Wanderlust Travel Stories | DreamGame | $1.50 | $14.99 | -90% | $1.50 | 81% |
-| Sunblaze | DreamGame | $1.50 | $14.99 | -90% | $1.50 | 90% |
-| This War of Mine | Steam | $1.99 | $19.99 | -90% | $1.99 | 92% |
+| Sid Meiers Civilization VI | GameBillet | $5.05 | $59.99 | -92% | $5.05 | 85% |
+| Valfaris | GameBillet | $2.18 | $24.99 | -91% | $2.18 | 85% |
+| Aces and Adventures | Gamesplanet | $1.78 | $19.99 | -91% | $1.78 | 88% |
+| GUILTY GEAR Xrd -SIGN- | GameBillet | $2.66 | $29.99 | -91% | $2.66 | 92% |
+| Dying Light 2: Stay Human Digital Extras Edition | Gamesplanet | $6.59 | $69.99 | -91% | $6.59 | 79% |
 | Deus Ex: Human Revolution - Director's Cut | DreamGame | $2.00 | $19.99 | -90% | $2.00 | 91% |
-| Afterimage | DreamGame | $2.50 | $24.99 | -90% | $2.50 | 85% |
-| Deus Ex: Mankind Divided | DreamGame | $3.00 | $29.99 | -90% | $3.00 | 75% |
-| Trine 4: The Nightmare Prince | DreamGame | $3.00 | $29.99 | -90% | $3.00 | 93% |
-| Control Ultimate Edition | GamersGate | $4.00 | $39.99 | -90% | $4.00 | 88% |
-| Control Ultimate Edition | GreenManGaming | $4.00 | $39.99 | -90% | $4.00 | 88% |
-| Mindcop | GreenManGaming | $1.85 | $14.99 | -88% | $1.85 | 94% |
+| Injustice 2 | WinGameStore | $4.99 | $49.99 | -90% | $4.99 | 85% |
+| Middle-earth: The Shadow Bundle | WinGameStore | $6.99 | $69.99 | -90% | $6.99 | 90% |
 | The LEGO Games Bundle | GOG | $12.99 | $99.99 | -87% | $12.99 | 87% |
-| This Way Madness Lies | DreamGame | $1.50 | $9.99 | -85% | $1.50 | 87% |
-| BioShock | Gamesplanet | $3.92 | $19.99 | -80% | $3.92 | 93% |
-| BioShock (2007) | Steam | $3.99 | $19.99 | -80% | $3.99 | 93% |
+| Divinity: Original Sin - Enhanced Edition | GOG | $5.99 | $39.99 | -85% | $5.99 | 86% |
+| Mortal Kombat 11 Ultimate | GamersGate | $9.00 | $59.99 | -85% | $9.00 | 88% |
+| Dishonored Complete Collection | GreenManGaming | $13.28 | $79.99 | -83% | $13.28 | 92% |
+| BioShock | GameBillet | $3.35 | $19.99 | -83% | $3.35 | 93% |
+| Disco Elysium - The Final Cut | IndieGala | $8.18 | $39.99 | -80% | $8.18 | 92% |
+| The Incredible Adventures of Van Helsing Anthology | Gamesplanet | $6.40 | $74.99 | -92% | $5.95 | 79% |
+| Joe Danger 2: The Movie | Gamesplanet | $1.35 | $14.99 | -91% | $1.13 | 81% |
+| Middle-earth: The Shadow Bundle | GOG | $7.49 | $79.98 | -91% | $6.99 | 90% |
+| Sid Meiers Civilization VI | Gamesplanet | $5.77 | $59.99 | -90% | $5.05 | 85% |
