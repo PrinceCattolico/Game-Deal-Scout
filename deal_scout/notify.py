@@ -19,7 +19,7 @@ from .fetcher import fetch_deals, fetch_stores
 def format_digest(deals: list[dict], limit: int = 8) -> str:
     if not deals:
         return "No all-time-low PC deals found in this run."
-    lines = ["**Game-Deal-Scout — Daily Top Deals**", ""]
+    lines = ["**gamedealer — Daily Top Deals**", ""]
     for d in deals[:limit]:
         lines.append(
             f"- **{d['title']}** — ${d['sale_price']:.2f} "

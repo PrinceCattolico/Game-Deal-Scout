@@ -1,14 +1,14 @@
-# Game-Deal-Scout
+# gamedealer
 
-[![Tests](https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/Game-Deal-Scout/actions/workflows/tests.yml)
+[![Tests](https://github.com/PrinceCattolico/gamedealer/actions/workflows/tests.yml/badge.svg)](https://github.com/PrinceCattolico/gamedealer/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-111111)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/Game-Deal-Scout)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/PrinceCattolico/gamedealer)
 
 A Python and SQLite PC game deal tracker that ingests CheapShark listings as immutable price snapshots and uses SQL window functions (`MIN() OVER`, `LAG()`, `ROW_NUMBER()`) to flag real all-time lows.
 
-![Game-Deal-Scout Dashboard](docs/dashboard.png)
+![gamedealer Dashboard](docs/dashboard.png)
 
 ## What It Does
 
@@ -20,8 +20,8 @@ A Python and SQLite PC game deal tracker that ingests CheapShark listings as imm
 ## Quick Start
 
 ```bash
-git clone https://github.com/PrinceCattolico/Game-Deal-Scout.git
-cd Game-Deal-Scout
+git clone https://github.com/PrinceCattolico/gamedealer.git
+cd gamedealer
 
 python -m venv .venv
 # Windows (PowerShell):

@@ -1,11 +1,11 @@
 {
-  "name": "Game-Deal-Scout (Python + SQL)",
+  "name": "gamedealer (Python + SQL)",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "postCreateCommand": "pip install -r requirements.txt && python -m deal_scout seed",
   "forwardPorts": [5002],
   "portsAttributes": {
     "5002": {
-      "label": "Game-Deal-Scout Dashboard",
+      "label": "gamedealer Dashboard",
       "onAutoForward": "openBrowser"
     }
   },

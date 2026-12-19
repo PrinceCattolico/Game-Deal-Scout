@@ -1,4 +1,4 @@
-"""Environment configuration loader for Game-Deal-Scout."""
+"""Environment configuration loader for gamedealer."""
 
 from __future__ import annotations
 
